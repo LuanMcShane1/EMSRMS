@@ -1,0 +1,41 @@
+﻿@model IEnumerable<EMSRMS.Models.ServiceRequest>
+@{
+    ViewData["Title"] = "Service Requests";
+}
+
+<h2>Equipment Maintenance Service Requests</h2>
+<a asp-action="Create" class="btn btn-success mb-3">+ New Request</a>
+
+<table class="table table-striped table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Equipment</th>
+            <th>Asset ID</th>
+            <th>Location</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th>Technician</th>
+            <th>Date</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var r in Model)
+        {
+            <tr>
+                <td>@r.EquipmentName</td>
+                <td>@r.AssetId</td>
+                <td>@r.Location</td>
+                <td>@r.Priority</td>
+                <td>@r.Status</td>
+                <td>@r.AssignedTechnician</td>
+                <td>@r.RequestDate.ToShortDateString()</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@r.Id" class="btn btn-info btn-sm">View</a>
+                    <a asp-action="Edit" asp-route-id="@r.Id" class="btn btn-warning btn-sm">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@r.Id" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
