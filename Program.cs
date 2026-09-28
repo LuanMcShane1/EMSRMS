@@ -3,8 +3,11 @@ using EMSRMS.Repositories;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
+// Database: SQLite, connection string read from appsettings.json
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
+                       ?? "Data Source=emsrms.db";
 builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseSqlite("Data Source=emsrms.db"));
+    options.UseSqlite(connectionString));
 
 builder.Services.AddScoped<IServiceRequestRepository, ServiceRequestRepository>();
 
