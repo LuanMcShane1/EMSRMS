@@ -1,4 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 
 namespace EMSRMS.Models
 {
@@ -6,6 +6,6 @@ namespace EMSRMS.Models
     {
         public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
 
-        public DbSet<ServiceRequest> ServiceRequests { get; set; }
+        public DbSet<ServiceRequest> ServiceRequests => Set<ServiceRequest>();
     }
 }

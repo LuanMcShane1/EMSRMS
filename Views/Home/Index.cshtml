@@ -1,47 +1,18 @@
+@model ServiceRequestSummary
 @{
     ViewData["Title"] = "Home";
 }
 
-<div class="text-center py-4">
-    <h1 class="display-5 fw-bold">Equipment Maintenance Service Requests</h1>
-    <p class="lead text-muted mb-4">
-        Log equipment faults, set their priority, assign a technician and track each request through to completion.
-    </p>
-    <a asp-controller="ServiceRequests" asp-action="Index" class="btn btn-primary btn-lg me-2">View Service Requests</a>
-    <a asp-controller="ServiceRequests" asp-action="Create" class="btn btn-success btn-lg">+ New Request</a>
+<div class="py-4">
+    <h1 class="fw-bold">Equipment maintenance requests</h1>
+    <p class="lead text-body-secondary">Log a fault, assign a technician and track it through to completion.</p>
+    <a asp-controller="ServiceRequests" asp-action="Create" class="btn btn-primary">New request</a>
+    <a asp-controller="ServiceRequests" asp-action="Index" class="btn btn-outline-primary">View all requests</a>
 </div>
 
-<div class="row g-3 text-center">
-    <div class="col-6 col-md-3">
-        <div class="card h-100 shadow-sm">
-            <div class="card-body">
-                <div class="display-6 fw-bold">@ViewBag.Total</div>
-                <div class="text-muted">Total requests</div>
-            </div>
-        </div>
-    </div>
-    <div class="col-6 col-md-3">
-        <div class="card h-100 shadow-sm border-primary">
-            <div class="card-body">
-                <div class="display-6 fw-bold text-primary">@ViewBag.Open</div>
-                <div class="text-muted">Open (Logged / In Progress)</div>
-            </div>
-        </div>
-    </div>
-    <div class="col-6 col-md-3">
-        <div class="card h-100 shadow-sm border-danger">
-            <div class="card-body">
-                <div class="display-6 fw-bold text-danger">@ViewBag.CriticalOpen</div>
-                <div class="text-muted">Critical, not completed</div>
-            </div>
-        </div>
-    </div>
-    <div class="col-6 col-md-3">
-        <div class="card h-100 shadow-sm border-success">
-            <div class="card-body">
-                <div class="display-6 fw-bold text-success">@ViewBag.Completed</div>
-                <div class="text-muted">Completed</div>
-            </div>
-        </div>
-    </div>
-</div>
+<dl class="row g-3 summary">
+    <div class="col-6 col-md-3"><div><dt>Total</dt><dd>@Model.Total</dd></div></div>
+    <div class="col-6 col-md-3"><div><dt>Open</dt><dd>@Model.Open</dd></div></div>
+    <div class="col-6 col-md-3"><div class="critical"><dt>Critical, not completed</dt><dd>@Model.CriticalOpen</dd></div></div>
+    <div class="col-6 col-md-3"><div><dt>Completed</dt><dd>@Model.Completed</dd></div></div>
+</dl>

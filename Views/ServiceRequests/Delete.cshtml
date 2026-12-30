@@ -1,10 +1,10 @@
-﻿@model EMSRMS.Models.ServiceRequest
+@model ServiceRequest
 @{
     ViewData["Title"] = "Delete Request";
 }
 
-<h2>Confirm Delete</h2>
-<p class="text-danger">Are you sure you want to delete this request?</p>
+<h1 class="h2">Delete this request?</h1>
+<p>This can't be undone.</p>
 
 <dl class="row">
     <dt class="col-sm-3">Equipment</dt>
@@ -21,6 +21,6 @@
 
 <form asp-action="Delete">
     <input type="hidden" asp-for="Id" />
-    <button type="submit" class="btn btn-danger">Yes, Delete</button>
-    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+    <button type="submit" class="btn btn-danger">Delete request</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
 </form>

@@ -1,41 +1,83 @@
-﻿@model IEnumerable<EMSRMS.Models.ServiceRequest>
+@model ServiceRequestListViewModel
 @{
-    ViewData["Title"] = "Service Requests";
+    ViewData["Title"] = "Service requests";
 }
 
-<h2>Equipment Maintenance Service Requests</h2>
-<a asp-action="Create" class="btn btn-success mb-3">+ New Request</a>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h1 class="h2 mb-0">Service requests</h1>
+    <a asp-action="Create" class="btn btn-primary">New request</a>
+</div>
 
-<table class="table table-striped table-bordered">
-    <thead class="table-dark">
-        <tr>
-            <th>Equipment</th>
-            <th>Asset ID</th>
-            <th>Location</th>
-            <th>Priority</th>
-            <th>Status</th>
-            <th>Technician</th>
-            <th>Date</th>
-            <th>Actions</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var r in Model)
+@if (TempData["Message"] is string message)
+{
+    <div class="alert alert-success" role="status">@message</div>
+}
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-5">
+        <label asp-for="Search" class="visually-hidden">Search</label>
+        <input asp-for="Search" name="search" type="search" class="form-control" placeholder="Equipment, asset ID, location or technician" />
+    </div>
+    <div class="col-6 col-md-2">
+        <label asp-for="Status" class="visually-hidden">Status</label>
+        <select asp-for="Status" name="status" asp-items="@(new SelectList(ServiceRequestOptions.Statuses))" class="form-select">
+            <option value="">Any status</option>
+        </select>
+    </div>
+    <div class="col-6 col-md-2">
+        <label asp-for="Priority" class="visually-hidden">Priority</label>
+        <select asp-for="Priority" name="priority" asp-items="@(new SelectList(ServiceRequestOptions.Priorities))" class="form-select">
+            <option value="">Any priority</option>
+        </select>
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-outline-primary">Filter</button>
+        @if (Model.IsFiltered)
         {
-            <tr>
-                <td>@r.EquipmentName</td>
-                <td>@r.AssetId</td>
-                <td>@r.Location</td>
-                <td>@r.Priority</td>
-                <td>@r.Status</td>
-                <td>@r.AssignedTechnician</td>
-                <td>@r.RequestDate.ToShortDateString()</td>
-                <td>
-                    <a asp-action="Details" asp-route-id="@r.Id" class="btn btn-info btn-sm">View</a>
-                    <a asp-action="Edit" asp-route-id="@r.Id" class="btn btn-warning btn-sm">Edit</a>
-                    <a asp-action="Delete" asp-route-id="@r.Id" class="btn btn-danger btn-sm">Delete</a>
-                </td>
-            </tr>
+            <a href="@Url.Action("Index", "ServiceRequests")" class="btn btn-link">Clear</a>
         }
-    </tbody>
-</table>
+    </div>
+</form>
+
+@if (Model.Requests.Count == 0)
+{
+    <p>@(Model.IsFiltered ? "No requests match. Try a different search or clear the filters." : "No requests yet. Create the first one.")</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Equipment</th>
+                    <th>Location</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Technician</th>
+                    <th>Date</th>
+                    <th><span class="visually-hidden">Actions</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var r in Model.Requests)
+                {
+                    <tr>
+                        <td>
+                            <a asp-action="Details" asp-route-id="@r.Id">@r.EquipmentName</a>
+                            <div class="small text-body-secondary">@r.AssetId</div>
+                        </td>
+                        <td>@r.Location</td>
+                        <td><span class="badge @ServiceRequestOptions.BadgeClass(r.Priority)">@r.Priority</span></td>
+                        <td><span class="badge @ServiceRequestOptions.BadgeClass(r.Status)">@r.Status</span></td>
+                        <td>@r.AssignedTechnician</td>
+                        <td class="text-nowrap">@r.RequestDate.ToString("d MMM yyyy")</td>
+                        <td class="text-nowrap text-end">
+                            <a asp-action="Edit" asp-route-id="@r.Id" class="btn btn-outline-secondary btn-sm">Edit</a>
+                            <a asp-action="Delete" asp-route-id="@r.Id" class="btn btn-outline-danger btn-sm">Delete</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

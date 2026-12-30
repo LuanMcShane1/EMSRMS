@@ -1,31 +1,30 @@
-html {
-  font-size: 14px;
+.navbar {
+  background: #1f3a4d;
 }
 
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
+.table a:not(.btn) {
+  font-weight: 600;
 }
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+.summary > div > div {
+  height: 100%;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--bs-border-color);
+  border-left: 4px solid #1f3a4d;
 }
 
-html {
-  position: relative;
-  min-height: 100%;
+.summary .critical {
+  border-left-color: var(--bs-danger);
 }
 
-body {
-  margin-bottom: 60px;
-}
-
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+.summary dt {
+  font-weight: 400;
   color: var(--bs-secondary-color);
-  text-align: end;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+.summary dd {
+  margin: 0;
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.2;
 }

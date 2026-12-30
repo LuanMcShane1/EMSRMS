@@ -17,23 +17,18 @@ namespace EMSRMS.Controllers
         // HOME – summary of all service requests
         public IActionResult Index()
         {
-            var all = _repo.GetAll().ToList();
-            ViewBag.Total = all.Count;
-            ViewBag.Open = all.Count(r => r.Status == "Logged" || r.Status == "In Progress");
-            ViewBag.CriticalOpen = all.Count(r => r.Priority == "Critical" && r.Status != "Completed");
-            ViewBag.Completed = all.Count(r => r.Status == "Completed");
-            return View();
+            return View(_repo.GetSummary());
         }
 
-        public IActionResult Privacy()
-        {
-            return View();
-        }
-
+        // Also handles 404s and other error codes (see UseStatusCodePagesWithReExecute)
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-        public IActionResult Error()
+        public IActionResult Error(int? code)
         {
-            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+            return View(new ErrorViewModel
+            {
+                RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier,
+                NotFound = code == StatusCodes.Status404NotFound
+            });
         }
     }
 }

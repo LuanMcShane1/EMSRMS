@@ -1,9 +1,9 @@
-﻿@model EMSRMS.Models.ServiceRequest
+@model ServiceRequest
 @{
     ViewData["Title"] = "Request Details";
 }
 
-<h2>Service Request Details</h2>
+<h1 class="h2">Request details</h1>
 <dl class="row">
     <dt class="col-sm-3">Equipment Name</dt>
     <dd class="col-sm-9">@Model.EquipmentName</dd>
@@ -14,15 +14,15 @@
     <dt class="col-sm-3">Fault Description</dt>
     <dd class="col-sm-9">@Model.FaultDescription</dd>
     <dt class="col-sm-3">Priority</dt>
-    <dd class="col-sm-9">@Model.Priority</dd>
+    <dd class="col-sm-9"><span class="badge @ServiceRequestOptions.BadgeClass(Model.Priority)">@Model.Priority</span></dd>
     <dt class="col-sm-3">Request Date</dt>
-    <dd class="col-sm-9">@Model.RequestDate.ToShortDateString()</dd>
+    <dd class="col-sm-9">@Model.RequestDate.ToString("d MMM yyyy")</dd>
     <dt class="col-sm-3">Status</dt>
-    <dd class="col-sm-9">@Model.Status</dd>
+    <dd class="col-sm-9"><span class="badge @ServiceRequestOptions.BadgeClass(Model.Status)">@Model.Status</span></dd>
     <dt class="col-sm-3">Technician</dt>
     <dd class="col-sm-9">@Model.AssignedTechnician</dd>
     <dt class="col-sm-3">Contact Email</dt>
     <dd class="col-sm-9">@Model.ContactEmail</dd>
 </dl>
-<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Edit</a>
-<a asp-action="Index" class="btn btn-secondary">Back to List</a>
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edit</a>
+<a asp-action="Index" class="btn btn-outline-secondary">Back to list</a>

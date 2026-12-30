@@ -1,7 +1,6 @@
-﻿using EMSRMS.Models;
+using EMSRMS.Models;
 using EMSRMS.Repositories;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace EMSRMS.Controllers
 {
@@ -14,16 +13,16 @@ namespace EMSRMS.Controllers
             _repo = repo;
         }
 
-        private void SetDropdowns()
+        // LIST – optionally searched and filtered
+        public IActionResult Index(string? search, string? status, string? priority)
         {
-            ViewBag.Priorities = new SelectList(new[] { "Low", "Medium", "High", "Critical" });
-            ViewBag.Statuses = new SelectList(new[] { "Logged", "In Progress", "Completed", "Deferred" });
-        }
-
-        // LIST
-        public IActionResult Index()
-        {
-            return View(_repo.GetAll());
+            return View(new ServiceRequestListViewModel
+            {
+                Search = search,
+                Status = status,
+                Priority = priority,
+                Requests = _repo.Find(search, status, priority)
+            });
         }
 
         // DETAILS
@@ -37,21 +36,19 @@ namespace EMSRMS.Controllers
         // CREATE
         public IActionResult Create()
         {
-            SetDropdowns();
-            return View();
+            return View(new ServiceRequest { RequestDate = DateTime.Today, Status = "Logged" });
         }
 
         [HttpPost, ValidateAntiForgeryToken]
         public IActionResult Create(ServiceRequest request)
         {
-            if (ModelState.IsValid)
-            {
-                _repo.Add(request);
-                _repo.Save();
-                return RedirectToAction(nameof(Index));
-            }
-            SetDropdowns();
-            return View(request);
+            if (!ModelState.IsValid) return View(request);
+
+            request.Id = 0; // the database picks the ID, never the browser
+            _repo.Add(request);
+            _repo.Save();
+            TempData["Message"] = $"Request for {request.EquipmentName} created.";
+            return RedirectToAction(nameof(Index));
         }
 
         // EDIT
@@ -59,22 +56,19 @@ namespace EMSRMS.Controllers
         {
             var r = _repo.GetById(id);
             if (r == null) return NotFound();
-            SetDropdowns();
             return View(r);
         }
 
         [HttpPost, ValidateAntiForgeryToken]
         public IActionResult Edit(int id, ServiceRequest request)
         {
-            if (id != request.Id) return NotFound();
-            if (ModelState.IsValid)
-            {
-                _repo.Update(request);
-                _repo.Save();
-                return RedirectToAction(nameof(Index));
-            }
-            SetDropdowns();
-            return View(request);
+            if (id != request.Id || !_repo.Exists(id)) return NotFound();
+            if (!ModelState.IsValid) return View(request);
+
+            _repo.Update(request);
+            _repo.Save();
+            TempData["Message"] = $"Request for {request.EquipmentName} updated.";
+            return RedirectToAction(nameof(Index));
         }
 
         // DELETE
@@ -90,6 +84,7 @@ namespace EMSRMS.Controllers
         {
             _repo.Delete(id);
             _repo.Save();
+            TempData["Message"] = "Request deleted.";
             return RedirectToAction(nameof(Index));
         }
     }

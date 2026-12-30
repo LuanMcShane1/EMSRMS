@@ -1,2 +1,10 @@
-obj/
 bin/
+obj/
+.vs/
+*.user
+TestResults/
+
+# Created when the app runs
+*.db
+*.db-shm
+*.db-wal
